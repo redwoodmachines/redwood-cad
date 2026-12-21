@@ -15,21 +15,19 @@ cargo test --locked
 
 ## Progress
 
-Compatibility is per application and per operation. A file can be readable, measurable, or editable. Those are separate results.
+✅ supported · 🟡 in progress or experimental · ❌ not supported · `-` not applicable
 
-| Software | Read | Editable work so far | Still open |
-| --- | --- | --- | --- |
-| OpenSCAD | Source inventory and supported programs | Checked assignments, modules, booleans, transforms, patterns and extrusions can move to FreeCAD and return | Arbitrary OpenSCAD code and general free-form geometry |
-| FreeCAD | `.FCStd` documents, references, sheets and selected feature graphs | Dimension sheets, linked panels, annular sketches, selected pads, pockets, shells, datums and Assembly4 paths | Broader feature coverage. Solver-backed graphs need a native recompute |
-| SolidCraft | Selected parameterized histories | OpenSCAD projections of supported histories. `rebuild` can check a trusted CLI evaluation on macOS | Native write-back beyond the supported histories. A valid literal can still break a blend |
-| Fusion 360 | History where the `.f3d` reader can see it | `describe` and `import --feature` for a supported derived projection | Native Fusion write-back. Original `.f3d` files stay unchanged |
-| SOLIDWORKS | History where the `.sldprt` / `.sldasm` reader can see it | `describe` and `import --feature` for a supported derived projection | Native SOLIDWORKS write-back. Original files stay unchanged |
-| STEP / STP | Measured solids where the reader succeeds | Export when the measured checks pass | Design history cannot be recovered from STEP alone |
-| BREP | Measured geometry when units are known or `--assume-mm` is set | Exchange where checks succeed | Authoring history |
-| STL | Mesh measurement when units are known or `--assume-mm` is set | Mesh export where checks succeed | Authoring history |
-| 3MF | Mesh and assembly measurement | Mesh or assembly export where checks succeed | Authoring history |
-
-`describe` reports the routes available for one design. `interface` reports which edits can return to OpenSCAD, FreeCAD or a spreadsheet.
+| Software | Preserve source | Inspect | Measure | Read history | Edit parameters | Return edits | Native write-back | STEP export | Mesh export |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| OpenSCAD | ✅ | ✅ | 🟡 | 🟡 | 🟡 | 🟡 | 🟡 | 🟡 | 🟡 |
+| FreeCAD | ✅ | ✅ | 🟡 | 🟡 | 🟡 | 🟡 | 🟡 | 🟡 | 🟡 |
+| SolidCraft | ✅ | 🟡 | 🟡 | 🟡 | 🟡 | 🟡 | 🟡 | 🟡 | ❌ |
+| Fusion 360 | ✅ | 🟡 | 🟡 | 🟡 | 🟡 | 🟡 | ❌ | 🟡 | 🟡 |
+| SOLIDWORKS | ✅ | 🟡 | 🟡 | 🟡 | 🟡 | 🟡 | ❌ | 🟡 | 🟡 |
+| STEP / STP | ✅ | ✅ | 🟡 | ❌ | ❌ | - | - | 🟡 | 🟡 |
+| BREP | ✅ | ✅ | 🟡 | ❌ | ❌ | - | - | 🟡 | 🟡 |
+| STL | ✅ | ✅ | 🟡 | ❌ | ❌ | - | - | ❌ | 🟡 |
+| 3MF | ✅ | ✅ | 🟡 | ❌ | ❌ | - | - | ❌ | 🟡 |
 
 Solver-backed FreeCAD graphs use [redwood-native-check](https://github.com/redwoodmachines/redwood-native-check), a separate FreeCAD host verifier.
 
@@ -45,3 +43,17 @@ Third-party CAD fixtures keep their upstream licenses:
 | [`tests/fixtures/reprap/`](tests/fixtures/reprap/) | jand1122, [RepRap-XY](https://github.com/jand1122/RepRap-XY) | [CC BY-SA 4.0](tests/fixtures/reprap/LICENSE) |
 
 [THIRD_PARTY_LICENSES](THIRD_PARTY_LICENSES) lists the same fixture notices.
+
+## Notes
+
+- **Preserve source** keeps the exact input bytes in the `.mcad` revision, even when later columns are yellow or red.
+- **Inspect** means the compiler can inventory the file and report objects, references, parameters or diagnostics. `describe` shows the routes available for one design.
+- **Measure** is conditional. STEP, BREP, STL and 3MF need a successful reader. Unitless STL and BREP need `--assume-mm`. A measured shape is not the same as editable history.
+- **Read history** covers authored features, sketches, sheets and parameters. OpenSCAD history is the supported program subset. FreeCAD covers selected graphs. Fusion and SOLIDWORKS history is read where the codec can see it.
+- **Edit parameters** and **return edits** are limited to supported scopes. `interface` reports which edits can return to OpenSCAD, FreeCAD or a spreadsheet. OpenSCAD currently covers checked assignments, modules, booleans, transforms, patterns and extrusions. FreeCAD currently covers dimension sheets, linked panels, annular sketches, selected pads, pockets, shells, datums and Assembly4 paths.
+- **Native write-back** means the compiler can write a new native file for that application. OpenSCAD, FreeCAD and SolidCraft have partial write-back. Fusion and SOLIDWORKS can produce an editable derived projection with `import --feature`. The original `.f3d`, `.sldprt` and `.sldasm` files stay unchanged.
+- **SolidCraft** can project supported histories to OpenSCAD. `rebuild` can check a trusted CLI evaluation on macOS. Edited SolidCraft source withholds STEP until an independent native rebuild. Mesh export is not a SolidCraft route.
+- **STEP export** requires a successful solid readback. `--allow-unmeasured` can emit an otherwise blocked review copy. That copy is not a measured pass.
+- **Mesh export** covers STL and 3MF where the mesh checks succeed. `--allow-lossy` permits a declared partial or approximate export.
+- Arbitrary OpenSCAD code, general free-form geometry, and FreeCAD graphs outside the current subset remain open work.
+- A native FreeCAD solve may migrate face names, alter topology or discard presentation metadata. Use only reviewed documents and a trusted host installation.
