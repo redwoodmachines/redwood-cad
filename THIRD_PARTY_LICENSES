@@ -1,0 +1,19 @@
+# Third-party licenses
+
+Original work in this repository is licensed under MITNC-1.0. See [LICENSE](LICENSE).
+
+The following files are unmodified third-party CAD fixtures. They keep their upstream terms.
+
+## Hose adapter
+
+- Path: `tests/fixtures/hose/`
+- Author: Moritz Firsching
+- Source: https://github.com/mo271/models
+- License: MIT, see `tests/fixtures/hose/LICENSE`
+
+## RepRap-XY spacers
+
+- Path: `tests/fixtures/reprap/`
+- Author: jand1122
+- Source: https://github.com/jand1122/RepRap-XY
+- License: CC BY-SA 4.0, see `tests/fixtures/reprap/LICENSE`

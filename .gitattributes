@@ -1,0 +1,3 @@
+tests/fixtures/reprap/*.FCStd -text -filter -ident -diff -merge -working-tree-encoding
+tests/fixtures/reprap/*.step -text -filter -ident -diff -merge -working-tree-encoding
+tests/fixtures/hose/*.scad -text -filter -ident -diff -merge -working-tree-encoding

@@ -1,0 +1,3 @@
+# RepRap-XY regression files
+
+These four CAD files are unmodified work by [jand1122](https://github.com/jand1122/RepRap-XY/tree/86a1a9d976e2e778c398bcc414f9cafa0e3d2637) under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The upstream [license notice](LICENSE) applies to the CAD files. The native spacers come from [src](https://github.com/jand1122/RepRap-XY/tree/86a1a9d976e2e778c398bcc414f9cafa0e3d2637/src), and the independent export comes from [step](https://github.com/jand1122/RepRap-XY/tree/86a1a9d976e2e778c398bcc414f9cafa0e3d2637/step). The fixtures make the small regression suite work offline. The [GitHub collector](../../../src/bin/redwood-github.rs) retrieves the full benchmark separately.

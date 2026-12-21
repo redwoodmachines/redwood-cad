@@ -1,0 +1,44 @@
+[package]
+name = "redwood-cad"
+version = "0.1.0"
+description = "Compile mechanical CAD into .mcad and carry supported edits between authoring tools"
+edition = "2024"
+rust-version = "1.89"
+publish = false
+readme = "README.md"
+license-file = "LICENSE"
+authors = ["Ray Arayilakath"]
+repository = "https://github.com/redwoodmachines/redwood-cad"
+homepage = "https://github.com/redwoodmachines/redwood-cad"
+
+[dependencies]
+anyhow = "1"
+cadmpeg-core = "=0.7.10"
+cadmpeg-ir = "=0.7.10"
+cadmpeg-codec-step = "=0.7.10"
+cadmpeg-codec-sldprt = "=0.7.10"
+cadmpeg-codec-solidcraft = "=0.7.10"
+cadmpeg-codec-f3d = "=0.7.10"
+cadmpeg-codec-freecad = "=0.7.10"
+cadmpeg-measure = "=0.7.10"
+clap = { version = "4", features = ["derive"] }
+libm = { version = "=0.2.16", default-features = false }
+roxmltree = "0.21"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+sha2 = "0.11"
+tempfile = "3"
+zip = { version = "9", default-features = false, features = ["deflate-flate2"] }
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[profile.dev]
+debug = 0
+
+[profile.dev.package."*"]
+opt-level = 1
+
+[profile.release]
+strip = "debuginfo"
+opt-level = 2
